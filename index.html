@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>谢艺杰 — Cocos 游戏开发</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 48px 24px 64px; }
+
+    .header { text-align: center; margin-bottom: 56px; }
+    .header h1 { font-size: 2rem; color: #f0f6fc; margin-bottom: 8px; letter-spacing: 2px; }
+    .header .subtitle { font-size: 1.05rem; color: #58a6ff; margin-bottom: 16px; }
+    .header .contact { font-size: 0.9rem; color: #8b949e; }
+    .header .contact span { margin: 0 12px; }
+
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #58a6ff;
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #21262d;
+    }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 28px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: #58a6ff; }
+    .card h3 { font-size: 1.2rem; color: #f0f6fc; margin-bottom: 6px; }
+    .card .role { font-size: 0.9rem; color: #8b949e; margin-bottom: 12px; }
+    .card .tech {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 14px;
+    }
+    .card .tech span {
+      font-size: 0.75rem;
+      background: #1c2533;
+      color: #79c0ff;
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1px solid #30363d;
+    }
+    .card .highlights {
+      font-size: 0.9rem;
+      color: #8b949e;
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    .card .highlights li { margin-bottom: 4px; padding-left: 16px; position: relative; }
+    .card .highlights li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: #58a6ff;
+      font-weight: bold;
+    }
+    .card .btn {
+      display: inline-block;
+      background: #238636;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .card .btn:hover { background: #2ea043; text-decoration: none; }
+
+    .skills {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 48px;
+    }
+    .skills span {
+      font-size: 0.8rem;
+      background: #1c2533;
+      color: #d2a8ff;
+      padding: 4px 14px;
+      border-radius: 12px;
+      border: 1px solid #30363d;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #484f58;
+      padding-top: 32px;
+      border-top: 1px solid #21262d;
+    }
+    .footer a { color: #484f58; }
+
+    @media (max-width: 480px) {
+      .container { padding: 32px 16px 48px; }
+      .header h1 { font-size: 1.6rem; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="header">
+      <h1>谢艺杰</h1>
+      <div class="subtitle">Cocos 游戏开发</div>
+      <div class="contact">
+        <span>📧 1148578964@qq.com</span>
+        <span>📱 16605961632</span>
+      </div>
+    </header>
+
+    <div class="section-title">作品</div>
+
+    <div class="card">
+      <h3>原神表情消消乐</h3>
+      <div class="role">重构改造 | 2026.04 — 2026.05</div>
+      <div class="tech">
+        <span>Cocos Creator 3.8.3</span><span>TypeScript</span><span>3D</span>
+      </div>
+      <ul class="highlights">
+        <li>3D 三消休闲游戏，点击消除相同元素，冰冻/移出/消除三种技能道具</li>
+        <li>事件驱动技能系统 — EventType 统一分发，模块零耦合</li>
+        <li>四层 UI 面板栈（Common/PopUp/Top/Toast），UIBase 统一生命周期</li>
+        <li>5 个 Asset Bundle 按需异步加载，源码精简 30%，关卡 1→3 扩展</li>
+      </ul>
+      <a class="btn" href="https://1148578964.github.io/-/" target="_blank">在线体验 →</a>
+    </div>
+
+    <div class="card">
+      <h3>AI 五子棋</h3>
+      <div class="role">独立开发 | 2026.03 — 2026.04</div>
+      <div class="tech">
+        <span>Cocos Creator 3.8.8</span><span>TypeScript</span><span>AI</span>
+      </div>
+      <ul class="highlights">
+        <li>人机对战五子棋，15×15 棋盘，玩家白子点击落子 + AI 黑子自动应招</li>
+        <li>三维赢法数组 wins[15][15][572] 预计算 572 种五连珠赢法</li>
+        <li>贪心权重 AI — 攻防权重分离，防守优先堵截</li>
+        <li>UITransform 坐标矩阵转换 + 格点间距吸附，棋子精准落点</li>
+      </ul>
+      <a class="btn" href="https://1148578964.github.io/wuziqi/" target="_blank">在线体验 →</a>
+    </div>
+
+    <div class="card">
+      <h3>人生重开模拟器</h3>
+      <div class="role">独立开发 | 2026.05 — 2026.06</div>
+      <div class="tech">
+        <span>Cocos Creator 3.8.3</span><span>TypeScript</span><span>文字游戏</span>
+      </div>
+      <ul class="highlights">
+        <li>文字模拟游戏，天赋/属性/事件推演/成就/存档完整闭环</li>
+        <li>自研条件表达式解析引擎 — 手写递归下降解析器，支持 &|&gt;&lt;=?!() 及集合匹配</li>
+        <li>天赋递归替换链，1000 面骰子品质判定，自实现 EventEmitter 驱动 UI</li>
+        <li>146+ 天赋 / 1700+ 事件 / 160+ 成就，全部 JSON 数据驱动</li>
+      </ul>
+      <a class="btn" href="https://1148578964.github.io/life-restart/" target="_blank">在线体验 →</a>
+    </div>
+
+    <div class="section-title">技能</div>
+    <div class="skills">
+      <span>Cocos Creator 3.8</span>
+      <span>TypeScript</span>
+      <span>游戏 AI 算法</span>
+      <span>数据驱动架构</span>
+      <span>事件驱动 UI</span>
+      <span>条件表达式解析</span>
+      <span>Asset Bundle 分包</span>
+      <span>Git</span>
+      <span>Selenium</span>
+      <span>Python</span>
+      <span>MySQL</span>
+    </div>
+
+    <footer class="footer">
+      <p>
+        <a href="https://1148578964.github.io/-/">原神消消乐</a> ·
+        <a href="https://1148578964.github.io/wuziqi/">AI五子棋</a> ·
+        <a href="https://1148578964.github.io/life-restart/">人生重启</a>
+      </p>
+      <p style="margin-top:8px;">© 2026 谢艺杰</p>
+    </footer>
+
+  </div>
+</body>
+</html>
